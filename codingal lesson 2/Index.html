@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet treats</title>
+</head>
+<body>
+    <h1>Sweet treats</h1>
+
+    <hr>
+
+    <i>Ask about todays special!</i>
+
+    <hr>
+
+    <!-- EDIT YOUR 3 FLAVOURS HERE -->
+    <ol id="flavorList">
+        <li>🍫 chocolate</li>
+        <li>🍓 strawberry</li>
+        <li>🍦 Vanilla</li>
+    </ol>
+
+    <hr>
+
+    <i>Those are all of our 3 most best selling flavours.</i>
+
+    <br><br>
+
+    <!-- Button to open the input box -->
+    <button id="chooseBtn">Choose your flavour</button>
+
+    <!-- Hidden box that appears when the button is clicked -->
+    <div id="formArea" style="display: none; margin-top: 15px;">
+        <label>Type what flavour you choose:</label><br>
+        <input type="text" id="newFlavor" placeholder="e.g., Tiramisu"><br><br>
+
+        <label>How good was the project?</label><br>
+        <select id="projectRating">
+            <option value="⭐⭐⭐⭐⭐ Amazing">⭐⭐⭐⭐⭐ Amazing</option>
+            <option value="⭐⭐⭐⭐ Good">⭐⭐⭐⭐ Good</option>
+            <option value="⭐⭐⭐ Okay">⭐⭐⭐ Okay</option>
+            <option value="⭐⭐ Needs work">⭐⭐ Needs work</option>
+        </select><br><br>
+
+        <button id="submitBtn">Add to list</button>
+    </div>
+
+    <script>
+        const chooseBtn = document.getElementById("chooseBtn");
+        const formArea = document.getElementById("formArea");
+        const submitBtn = document.getElementById("submitBtn");
+        const newFlavor = document.getElementById("newFlavor");
+        const projectRating = document.getElementById("projectRating");
+        const flavorList = document.getElementById("flavorList");
+
+        // Show the typing box and rating when "Choose your flavour" is clicked
+        chooseBtn.addEventListener("click", function() {
+            formArea.style.display = "block";
+        });
+
+        // Add the typed flavour and rating to your <ol> list
+        submitBtn.addEventListener("click", function() {
+            if (newFlavor.value.trim() === "") {
+                alert("Please type a flavour first!");
+                return;
+            }
+
+            const newItem = document.createElement("li");
+            newItem.textContent = newFlavor.value + " — Project Rating: " + projectRating.value;
+            flavorList.appendChild(newItem);
+
+            // Reset the box and hide it again
+            newFlavor.value = "";
+            formArea.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
